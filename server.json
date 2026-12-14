@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cloud.omkar/omkar-cloud",
+  "title": "Omkar Cloud — Scraper & Data APIs",
+  "description": "Scrape Google Maps, Amazon, Zillow, LinkedIn Jobs, TikTok, Instagram & 200+ sites as live JSON.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.omkar.cloud/tools/google-maps-scraper/integrate?utm_source=mcp-registry&utm_medium=mcp-directory",
+  "icons": [
+    {
+      "src": "https://www.omkar.cloud/images/favicon/prod/favicon-256x256.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.omkar.cloud/mcp"
+    }
+  ]
+}

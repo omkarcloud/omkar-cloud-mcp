@@ -1,0 +1,14 @@
+{
+  "name": "omkar-cloud",
+  "version": "1.0.0",
+  "description": "Scrape Google Maps, Amazon, Zillow, LinkedIn Jobs, TikTok, Instagram and 200+ more sites from your AI assistant, as live JSON.",
+  "author": {
+    "name": "Omkar Cloud",
+    "email": "happy.to.help@omkar.cloud"
+  },
+  "homepage": "https://www.omkar.cloud/tools/google-maps-scraper/integrate?utm_source=cursor&utm_medium=mcp-directory",
+  "repository": "https://github.com/omkarcloud/omkar-cloud-mcp",
+  "license": "MIT",
+  "keywords": ["web scraping", "scraper", "data extraction", "google maps", "lead generation", "amazon", "e-commerce", "zillow", "real estate", "linkedin jobs", "jobs", "tiktok", "instagram", "social media", "travel", "api"],
+  "logo": "assets/logo.png"
+}
