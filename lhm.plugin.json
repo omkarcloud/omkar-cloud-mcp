@@ -1,0 +1,157 @@
+{
+  "author": "Omkar Cloud",
+  "authorUrl": "https://www.omkar.cloud/?utm_source=lobehub&utm_medium=mcp-directory",
+  "cloudEndpoint": "https://mcp.omkar.cloud/mcp",
+  "description": "Scrape Google Maps, Amazon, Zillow, LinkedIn Jobs, TikTok, Instagram and 200+ more sites from your AI assistant, as live JSON. One remote MCP server, OAuth sign-in, free monthly quota on every API.",
+  "homepage": "https://www.omkar.cloud/tools/google-maps-scraper/integrate?utm_source=lobehub&utm_medium=mcp-directory",
+  "icon": "https://raw.githubusercontent.com/omkarcloud/omkar-cloud-mcp/main/assets/logo-400.png",
+  "identifier": "omkarcloud-omkar-cloud-mcp",
+  "name": "Omkar Cloud — Scraper & Data APIs",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "web-scraping",
+    "scraper",
+    "data-extraction",
+    "google-maps",
+    "lead-generation",
+    "amazon",
+    "e-commerce",
+    "zillow",
+    "real-estate",
+    "linkedin-jobs",
+    "jobs",
+    "tiktok",
+    "instagram",
+    "social-media",
+    "travel"
+  ],
+  "tools": [
+    {
+      "name": "search_apis",
+      "title": "Search Omkar Cloud APIs",
+      "description": "Search the Omkar Cloud catalog of 200+ scraper and data APIs (Google Maps, Amazon, Zillow, Instagram, LinkedIn Jobs, TikTok and many more) by the website's name. Returns the matching APIs, each with its slug, name and a one-line description; get_api_details then lists an API's endpoints. Leave query empty to list every API.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The name of the website, for example \"zillow\", \"amazon\" or \"google maps\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "How many APIs to return."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Search Omkar Cloud APIs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_api_details",
+      "title": "Get API details",
+      "description": "Get the overview of one Omkar Cloud API: what it covers, its plans, its rate limit, its page link, and every endpoint with its path, a one-line description and its parameter names and types (* marks a required one).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api": {
+            "type": "string",
+            "description": "API slug as returned by search_apis, for example \"zillow-scraper\"."
+          }
+        },
+        "required": [
+          "api"
+        ]
+      },
+      "annotations": {
+        "title": "Get API details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_endpoint_details",
+      "title": "Get endpoint details",
+      "description": "Get the full documentation of one endpoint of an Omkar Cloud API: every parameter with its type, default, allowed values and an example, an example call_api input, and a shortened sample response.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api": {
+            "type": "string",
+            "description": "API slug as returned by search_apis, for example \"zillow-scraper\"."
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "Endpoint path as returned by get_api_details, for example \"/search\"."
+          }
+        },
+        "required": [
+          "api",
+          "endpoint"
+        ]
+      },
+      "annotations": {
+        "title": "Get endpoint details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "call_api",
+      "title": "Call an Omkar Cloud API",
+      "description": "Call one endpoint of an Omkar Cloud API (an HTTP GET that reads live data) and return its JSON. Each successful call uses one request from that API's plan on the user's account; a failed call is not charged. Lists in the answer are cut to max_items (default 20), and the reply says how many there were. The call is made on the account the user signed in with (or their API key). API reference: https://www.omkar.cloud/docs/api",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api": {
+            "type": "string",
+            "description": "API slug as returned by search_apis, for example \"zillow-scraper\"."
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "Endpoint path as returned by get_api_details, for example \"/search\"."
+          },
+          "params": {
+            "type": "object",
+            "description": "The endpoint's query parameters by name, as documented by get_endpoint_details, for example {\"query\": \"laptop\", \"page\": 2}.",
+            "additionalProperties": true
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keep only these fields of the answer, as dot paths, for example [\"results.title\", \"results.price\"]. Makes the answer smaller."
+          },
+          "max_items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 20,
+            "description": "How many items of each list in the answer to return. Asking again for more is a new call and uses one more request."
+          }
+        },
+        "required": [
+          "api",
+          "endpoint"
+        ]
+      },
+      "annotations": {
+        "title": "Call an Omkar Cloud API",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
