@@ -3,6 +3,8 @@
 </p>
 
 <h1 align="center">Omkar Cloud — Scraper & Data APIs (MCP server)</h1>
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/omkar-cloud-tools-google-maps-scraper-integrate-62387132/badge.svg)](https://www.tensorblock.co/mcp/servers/omkar-cloud-tools-google-maps-scraper-integrate-62387132)
+
 
 <p align="center">
   Scrape Google Maps, Amazon, Zillow, LinkedIn Jobs, TikTok, Instagram and 200+ more sites from your AI assistant, as live JSON.
